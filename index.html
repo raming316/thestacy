@@ -441,7 +441,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
    <div class="px rv" id="px">
     <div class="pxtabs" id="pxtabs" role="tablist" aria-label="폰 화면 고르기"></div>
     <div class="pxbody">
-     <div class="pximg"><img id="pximg" src="img/guide/setup.webp" alt="시작 설정 화면" width="720" height="1402"></div>
+     <div class="pximg"><img id="pximg" src="img/guide/setup.webp?v=1204e" alt="시작 설정 화면" width="720" height="1402"></div>
      <div class="pxdesc" id="pxdesc" aria-live="polite"></div>
     </div>
    </div>
@@ -470,7 +470,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
 <audio id="bgm" src="audio/theme.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-label="음악 켜고 끄기"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">음악</span></button>
 
-<script src="data.js?v=20261204d"></script><!-- 데이터를 바꾸면 v를 올림(GitHub Pages 10분 캐시) -->
+<script src="data.js?v=20261204e"></script><!-- 데이터를 바꾸면 v를 올림(GitHub Pages 10분 캐시) -->
 <script src="people.js?v=20261204c"></script>
 <script>
 (function(){
@@ -663,20 +663,20 @@ var pxImg=$('#pximg');
 pxImg.addEventListener('load',function(){ pxImg.classList.toggle('long',pxImg.naturalHeight/pxImg.naturalWidth>2.3); pxImg.classList.remove('fade'); });
 function pxShow(i){ var t=PX[i];
  $('#pxtabs').querySelectorAll('button').forEach(function(b,j){ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false'); });
- var src='img/guide/'+t.k+'.webp'; if(pxImg.getAttribute('src')!==src){ pxImg.classList.add('fade'); pxImg.setAttribute('src',src); } pxImg.alt=t.t+' 화면';
+ var src='img/guide/'+t.k+'.webp?v=1204e'; if(pxImg.getAttribute('src')!==src){ pxImg.classList.add('fade'); pxImg.setAttribute('src',src); } pxImg.alt=t.t+' 화면';
  $('#pxdesc').innerHTML='<div class="pxk">'+esc(t.t)+'</div><h4>'+esc(t.h)+'</h4><ul class="facts">'+t.d.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
   (t.m?'<div class="pxm"><span>누르면 이렇게 보내요</span><code>'+esc(t.m)+'</code></div>':'');
 }
 $('#pxtabs').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ pxShow(+b.getAttribute('data-i')); }; });
 pxShow(0);
-setTimeout(function(){ PX.forEach(function(t){ var im=new Image(); im.src='img/guide/'+t.k+'.webp'; }); },3000);
+setTimeout(function(){ PX.forEach(function(t){ var im=new Image(); im.src='img/guide/'+t.k+'.webp?v=1204e'; }); },3000);
 
 /* ───── 전투 단계 ───── */
 var BX=[['b_start','싸울지 정해요','「싸운다 · 도망친다 · 자동 전투」. 자동 전투는 끝까지 알아서 싸워요. 우두머리가 있으면 도망치기 어려워요.'],
  ['b_actor','한 사람씩 행동을 골라요','동료마다 「공격 · 스킬 · 방어 · 아이템」. 파티는 함께 다니는 사람 가운데 나를 넣어 넷까지예요.'],
  ['b_skill','내가 정한 기술로','「스킬」은 폰 홈에서 정한 내 기술이에요. MP를 쓰고, 필살기는 TP가 100이 되면 열려요.'],
  ['b_win','결과를 보고하고 이야기로','쓰러뜨린 적 · 얻은 마석 · 남은 HP가 나와요. 「▶ 결과를 보고하고 이야기를 잇는다」. 모두 쓰러져도 죽지 않고 물러나요.']];
-$('#bx').innerHTML=BX.map(function(b,i){ return '<figure class="rv" style="transition-delay:'+(i*70)+'ms"><img src="img/guide/'+b[0]+'.webp" alt="'+esc(b[1])+' — 전투 화면" loading="lazy" width="720" height="876"><figcaption><b><em>'+(i+1)+'</em>'+esc(b[1])+'</b><p>'+esc(b[2])+'</p></figcaption></figure>'; }).join('');
+$('#bx').innerHTML=BX.map(function(b,i){ return '<figure class="rv" style="transition-delay:'+(i*70)+'ms"><img src="img/guide/'+b[0]+'.webp?v=1204e" alt="'+esc(b[1])+' — 전투 화면" loading="lazy" width="720" height="876"><figcaption><b><em>'+(i+1)+'</em>'+esc(b[1])+'</b><p>'+esc(b[2])+'</p></figcaption></figure>'; }).join('');
 document.querySelectorAll('#bx .rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
