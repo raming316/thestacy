@@ -154,15 +154,120 @@ section{position:relative}
 .st p{margin:10px 0 0;color:var(--sub);font-size:13.5px}
 @media (max-width:900px){.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 시스템 */
-.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px;align-items:start}
-.sysc{border-radius:20px;border:1px solid var(--line);background:rgba(10,16,40,.6);padding:22px;display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:18px;align-items:start}
-.sysc img{border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
-.sysc h3{margin:0 0 6px;font-size:18px}
-.sysc ul{margin:0;padding-left:18px;color:var(--sub);font-size:13.5px}
-.sysc li{margin:3px 0}
-@media (max-width:900px){.sys{grid-template-columns:1fr}}
-@media (max-width:480px){.sysc{grid-template-columns:1fr}.sysc img{max-width:220px;margin:0 auto}}
+/* 처음이라면 — 동조율 · 랭크 */
+#power{background:radial-gradient(ellipse at 85% 8%,rgba(255,143,177,.09),transparent 50%),radial-gradient(ellipse at 8% 92%,rgba(95,211,166,.08),transparent 50%)}
+.p b{color:#fff}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;align-items:start}
+.pwc{position:relative;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,28,64,.62),rgba(10,14,36,.62));padding:26px 24px 24px;overflow:hidden}
+.pwc::before{content:'';position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 70%);opacity:.22;pointer-events:none}
+.pwc.wide{grid-column:1/-1}
+.pwc .tg{font-family:var(--en);font-size:10.5px;letter-spacing:.24em;color:var(--pc)}
+.pwc h3{margin:6px 0 4px;font-size:22px}
+.pwc h4{margin:20px 0 6px;font-size:14.5px;color:#fff}
+.pwc .one{margin:0 0 14px;color:#e6ebff;font-size:14.5px}
+.sm{margin:0;color:var(--sub);font-size:13.5px;line-height:1.7}
+.sm.dim{color:var(--dim);margin-top:8px}
+.sm b{color:#fff}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.facts li{position:relative;padding-left:16px;color:var(--sub);font-size:14px;line-height:1.6}
+.facts li::before{content:'';position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--pc,var(--stacy))}
+.facts b{color:#fff}
+.sync{position:relative;margin:12px 0 30px}
+.sbar{display:flex;height:38px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,143,177,.35)}
+.sbar i{font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,143,177,var(--a));color:#fff;font-weight:900;font-size:14px;line-height:1.1;border-right:1px solid rgba(5,8,20,.45)}
+.sbar i:last-child{border-right:none}
+.sbar small{font-weight:500;font-size:10px;color:#ffe0ea;opacity:.9}
+.smark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--star);box-shadow:0 0 8px var(--star)}
+.smark span{position:absolute;top:100%;right:-2px;margin-top:4px;white-space:nowrap;font-size:11px;color:var(--star)}
+.ladder{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:10px 0 2px}
+.ladder div{border-radius:10px;padding:8px 2px 7px;text-align:center;background:linear-gradient(180deg,rgba(95,211,166,calc(.08 + var(--i)*.07)),rgba(95,211,166,.03));border:1px solid rgba(95,211,166,calc(.15 + var(--i)*.06))}
+.ladder b{display:block;font-family:var(--en);font-weight:900;font-size:15px;color:#fff;letter-spacing:.02em}
+.ladder span{display:block;margin-top:3px;font-size:10.5px;color:#cfeee2;line-height:1.3;word-break:keep-all}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;margin-top:18px;padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(10,16,40,.55)}
+.cmp h4{margin:0 0 6px;font-size:17px}
+.scale{position:relative;height:96px;margin:0 6px}
+.scale .tr{position:absolute;left:0;right:0;top:44px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(95,211,166,.15),rgba(95,211,166,.6) 80%,rgba(255,143,177,.6))}
+.scale .hk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-family:var(--en);font-size:10.5px;font-weight:800;color:#bff3dd}
+.scale .hk::after{content:'';display:block;width:1px;height:12px;margin:4px auto 0;background:rgba(95,211,166,.7)}
+.scale .sg{position:absolute;top:56px;height:22px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#ffd3e1;border-left:1px solid rgba(255,143,177,.45)}
+.scale .eq{position:absolute;top:-6px;bottom:0;width:2px;background:var(--star);box-shadow:0 0 10px var(--star);transform:translateX(-50%)}
+.scale .eq span{position:absolute;bottom:-2px;left:50%;transform:translate(-50%,100%);white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--star)}
+.scale .lg{position:absolute;left:0;font-size:10.5px;color:var(--dim)}
+.gls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0}
+.gls div{padding:16px 16px 14px;border-radius:16px;background:rgba(12,18,44,.6);border:1px solid var(--line)}
+.gls dt{font-weight:800;color:#fff;font-size:14.5px;margin-bottom:4px}
+.gls dd{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+@media (max-width:980px){.gls{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}}
+@media (max-width:860px){.pw{grid-template-columns:1fr}}
+@media (max-width:520px){.ladder{grid-template-columns:repeat(5,minmax(0,1fr))}.gls{grid-template-columns:1fr}.pwc{padding:22px 18px}.scale .hk.alt{color:transparent}}
+
+/* 폰 사용법 */
+.h3{font-family:var(--ttl);font-weight:400;font-size:clamp(24px,3vw,32px);margin:64px 0 8px}
+.flow{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{position:relative;padding:20px 18px 18px;border-radius:18px;background:rgba(12,18,44,.65);border:1px solid var(--line)}
+.flow li>b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ffe7a3,#ff9fc6 55%,#8fb6ff);color:#14102a;font-family:var(--en);font-weight:900;font-size:14px}
+.flow h4{margin:10px 0 4px;font-size:16px}
+.flow p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.65}
+.note{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:rgba(143,211,255,.07);border:1px solid rgba(143,211,255,.25);color:#d6ecff;font-size:13.5px}
+.note b{color:#fff}
+.px{margin-top:40px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,24,58,.6),rgba(8,12,30,.6));padding:18px}
+.pxtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin}
+.pxtabs button{flex:none;display:flex;align-items:center;gap:7px;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--sub);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;font-size:13.5px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.pxtabs button i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--g);color:#fff;font-size:13px}
+.pxtabs button:hover{color:#fff}
+.pxtabs button.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+.pxbody{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:30px;align-items:start;padding:8px 6px 4px}
+.pximg{display:flex;justify-content:center}
+.pximg img{width:100%;max-width:320px;height:auto;transition:opacity .25s}
+.pximg img.long{height:700px;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.pximg img.fade{opacity:0}
+.pxdesc{padding-top:8px}
+.pxk{font-family:var(--en);font-size:11px;letter-spacing:.3em;color:var(--stacy)}
+.pxdesc h4{margin:6px 0 14px;font-family:var(--ttl);font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.pxm{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.28);border:1px dashed rgba(255,231,163,.4)}
+.pxm span{display:block;font-size:11px;color:var(--star);letter-spacing:.08em;margin-bottom:4px}
+.pxm code{font-family:ui-monospace,Consolas,'D2Coding',monospace;font-size:12.5px;color:#f3e6c2;word-break:break-all;line-height:1.6}
+.bx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.bx figure{margin:0;border-radius:18px;overflow:hidden;background:rgba(12,18,44,.65);border:1px solid var(--line)}
+.bx img{width:100%;height:auto}
+.bx figcaption{padding:12px 14px 14px}
+.bx figcaption b{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#fff}
+.bx figcaption b em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1d3a8a;border:1px solid #6f9cff;font-family:var(--en);font-size:11px}
+.bx figcaption p{margin:6px 0 0;color:var(--sub);font-size:13px;line-height:1.6}
+@media (max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.bx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.pxbody{grid-template-columns:1fr;gap:12px}.pximg img{max-width:280px}.pximg img.long{height:600px}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}.bx{grid-template-columns:1fr}.px{padding:14px 10px}}
+
+/* 인물 팝업 */
+button.pc{appearance:none;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+button.pc:hover,button.pc:focus-visible{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07);transform:translateY(-1px);outline:none}
+.pm{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+.pm[hidden]{display:none}
+.pmbg{position:absolute;inset:0;background:rgba(3,5,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pmd{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;border-radius:22px;background:linear-gradient(180deg,#121b44,#0a1028 40%);border:1px solid rgba(160,190,255,.28);box-shadow:0 30px 90px rgba(0,0,0,.65);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.pmx{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;appearance:none;border:1px solid var(--line);background:rgba(5,8,20,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.pmh{display:flex;gap:18px;align-items:center;padding:26px 60px 18px 24px;background:linear-gradient(135deg,var(--c) -120%,transparent 60%)}
+.pmh .av{width:88px;height:88px;border-radius:20px;font-size:34px}
+.pmh h3{margin:0;font-family:var(--ttl);font-weight:400;font-size:32px;line-height:1.05}
+.pmh h3 em{font-style:normal;font-family:var(--ko);font-size:14px;font-weight:700;color:var(--acc);margin-left:8px}
+.pmh .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.pmh .sub{margin:8px 0 0;color:#dfe6ff;font-size:13.5px}
+.pmb{padding:4px 24px 8px}
+.pmb section{padding:14px 0;border-top:1px solid rgba(160,190,255,.12)}
+.pmb h5{margin:0 0 6px;font-size:12px;font-weight:800;color:var(--stacy);letter-spacing:.06em}
+.pmb p{margin:0;color:#d7def7;font-size:14px;line-height:1.75}
+.qt{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--c);background:rgba(255,255,255,.045);border-radius:0 12px 12px 0;color:#fff;font-size:14px}
+.rels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rels li{font-size:13.5px;color:var(--sub);line-height:1.6}
+.rels .rn{font-weight:800;color:#fff;margin-right:6px}
+.rels button.rn{appearance:none;border:1px solid rgba(143,211,255,.4);background:rgba(143,211,255,.08);border-radius:999px;padding:1px 10px;font:inherit;font-weight:800;color:#fff;cursor:pointer}
+.rels button.rn:hover{background:rgba(143,211,255,.2)}
+.pmn{display:flex;justify-content:space-between;gap:8px;padding:12px 24px 20px}
+.pmn button{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--sub);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px}
+.pmn button:hover{color:#fff}
+body.pmopen{overflow:hidden}
+@media (max-width:520px){.pmh{flex-direction:column;align-items:flex-start;padding:24px 20px 14px}.pmh .av{width:72px;height:72px}.pmb{padding:4px 20px 8px}.pm{padding:10px}}
 
 /* 시작하기 */
 #play{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(143,211,255,.14),transparent 60%)}
@@ -200,7 +305,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
 
 <header class="nav" id="nav">
  <a class="lg" href="#hero">THE <i>STACY</i></a>
- <nav><a href="#world">세계</a><a href="#map">지도</a><a href="#start">시작</a><a href="#system">시스템</a><a href="#play">플레이</a></nav>
+ <nav><a href="#world">세계</a><a href="#power">처음이라면</a><a href="#map">지도</a><a href="#start">시작</a><a href="#system">폰 사용법</a><a href="#play">플레이</a></nav>
 </header>
 
 <main id="site">
@@ -209,9 +314,9 @@ body.lit .snd{opacity:1;pointer-events:auto}
   <div class="orb" aria-hidden="true"><i></i><s></s><s></s><b></b></div>
   <div class="wrap hero-tx">
    <div class="kick">THE STACY · 더 스테이시</div>
-   <h1 class="h1">별이 떨어진 지 45년,<br><em>2035</em> 한국</h1>
+   <h1 class="h1">별이 떨어진 지 <span style="white-space:nowrap">45년,</span><br><em>2035</em> 한국</h1>
    <p class="lead">한강 위에 떠 있는 거대마석 스테이시. 그 빛에 감응한 마법소녀와 빌런은 서울에서 싸움을 방송하고, 전국에 퍼진 잔향은 아홉 지역에 게이트를 열어 헌터를 낳았다. 열 개의 도시와 <b id="cnt">147</b>명이 사는 이 세계에, 당신은 처음 온 사람이다.</p>
-   <div class="cta"><a class="btn pri" href="#play">루나톡에서 시작하기</a><a class="btn" href="#map">전국 지도 보기</a></div>
+   <div class="cta"><a class="btn pri" href="#play">루나톡에서 시작하기</a><a class="btn" href="#power">처음이라면</a><a class="btn" href="#map">전국 지도 보기</a></div>
   </div>
   <div class="scue">SCROLL</div>
  </section>
@@ -229,11 +334,80 @@ body.lit .snd{opacity:1;pointer-events:auto}
   </div>
  </section>
 
+ <section id="power" class="sec">
+  <div class="wrap">
+   <div class="eyebrow rv">FIRST TIME</div>
+   <h2 class="h2 rv">처음이라면, 이것만 알면 돼요</h2>
+   <p class="p rv">앞 작품을 몰라도 괜찮아요. 이 세계의 사람은 셋 중 하나예요 — 스테이시의 마력에 직접 감응한 <b>마법소녀 · 빌런</b>, 그 잔향으로 깨어난 <b>헌터</b>, 아직 깨어나지 않은 <b>시민</b>. 시작할 때 폰에서 고르고, 이야기 속에서 깨어날 수도 있어요.</p>
+   <div class="pw">
+    <article class="pwc rv" style="--pc:#ff8fb1">
+     <div class="tg">SEOUL · SYNC RATE</div>
+     <h3>마법소녀 · 빌런 — 동조율</h3>
+     <p class="one">스테이시의 마력에 직접 감응한 사람이에요. 거의 서울에 살아요.</p>
+     <ul class="facts">
+      <li>변신해야 힘을 써요. 저마다 <b>활동명</b>과 변신할 때 외치는 <b>변신 멘트</b>가 있어요.</li>
+      <li>각성한 때의 모습으로 늙지 않아요. 동조율이 40대 후반부터 떨어져 대개 50세 전후에 은퇴해요.</li>
+      <li>마법소녀는 여성, 빌런은 성별과 상관없어요. 마음이 무너진 마법소녀가 빌런이 되기도 해요.</li>
+      <li>빌런은 악당이 아니에요. 「사람을 해치지 않는다」는 <b>공생 합의</b> 아래, 마법소녀와의 싸움을 방송하는 한쪽 편이에요.</li>
+     </ul>
+     <h4>동조율이란?</h4>
+     <p class="sm">스테이시와 얼마나 맞는지를 <b>0~100%</b>로 잰 값이에요. 높을수록 최대 마력이 크고 변신에 드는 마력이 적어요. 등급이 함께 붙어요.</p>
+     <div class="sync" role="img" aria-label="동조율 등급: 39% 이하 D, 40~54% C, 55~69% B, 70~84% A, 85% 이상 S">
+      <div class="sbar"><i style="flex:40;--a:.12">D<small>~39%</small></i><i style="flex:15;--a:.24">C<small>40~54</small></i><i style="flex:15;--a:.38">B<small>55~69</small></i><i style="flex:15;--a:.56">A<small>70~84</small></i><i style="flex:15;--a:.82">S<small>85~</small></i></div>
+      <div class="smark" style="left:91%"><span>91% · 2030년 서울 현역 최고</span></div>
+     </div>
+     <h4>어떻게 바뀌나요?</h4>
+     <p class="sm">해마다 4월 셋째 주에 정기 측정을 하고, 큰 싸움이나 마음이 크게 바뀐 뒤에도 다시 재요. 한 번에 1~3%(많아야 5%)씩 오르고, 한 해에 10% 넘게 오르는 일은 거의 없어요. 오래 변신하지 않거나 마음이 흔들리면 1~2% 내려가기도 해요.</p>
+     <p class="sm dim">각성하면 관리국에 등록해요(마법소녀는 용산, 빌런은 동작). 그날 동조율을 재고, 자기만의 활동명과 변신 멘트가 생겨요.</p>
+    </article>
+    <article class="pwc rv" style="--pc:#5fd3a6">
+     <div class="tg">REGIONS · HUNTER RANK</div>
+     <h3>헌터 — 랭크 F~SSS</h3>
+     <p class="one">게이트에 고인 스테이시의 잔향으로 깨어난 사람이에요. 서울 밖 아홉 지역에 있어요.</p>
+     <ul class="facts">
+      <li>변신하지 않고 무기로 싸워요(검 · 창 · 활 · 총 · 맨주먹, 잔향을 다루는 마법).</li>
+      <li>마법소녀 · 빌런과 결이 다른 각성자라 <b>빌런도, 데빌도 되지 않아요.</b> 동조율도 없어요.</li>
+      <li>보통 사람처럼 나이 들어 40대 중반에 은퇴해요.</li>
+      <li>각성하면 지부에 등록하고, <b>잔향 측정기</b>로 몸에 머문 잔향을 재서 첫 랭크를 받아요. 그날부터 헌터넷 의뢰를 받을 수 있어요.</li>
+     </ul>
+     <h4>랭크와 의뢰 한 건의 보수</h4>
+     <div class="ladder" aria-label="헌터 랭크별 의뢰 보수">
+      <div style="--i:0"><b>F</b><span>10~<wbr>30만</span></div><div style="--i:1"><b>E</b><span>30~<wbr>60만</span></div><div style="--i:2"><b>D</b><span>50~<wbr>100만</span></div>
+      <div style="--i:3"><b>C</b><span>100~<wbr>200만</span></div><div style="--i:4"><b>B</b><span>200~<wbr>400만</span></div><div style="--i:5"><b>A</b><span>400~<wbr>800만</span></div>
+      <div style="--i:6"><b>S</b><span>800~<wbr>1,500만</span></div><div style="--i:7"><b>SS</b><span>1,500만~</span></div><div style="--i:8"><b>SSS</b><span>지도에 없는 문</span></div>
+     </div>
+     <p class="sm dim">게이트에도 같은 랭크가 붙고, 구 · 군마다 열리는 범위가 달라요(예: 부산 영도구 B~SS). 아래 지도의 「게이트」에서 지역마다 볼 수 있어요. 범람 대응 의뢰는 보수가 1.5배예요.</p>
+     <h4>어떻게 오르나요? — 랭크는 내려가지 않아요</h4>
+     <p class="sm">지금 랭크의 의뢰를 <b>F→E 3건 · E→D 5건 · D→C 8건 · C→B 10건</b>(C→B는 우두머리 토벌 한 번 더) 끝내면 승급 심사를 신청해요. 심사는 한 단계 위 게이트를 감독관과 함께 통과하는 것이에요. 4월 둘째 주 재심사에서는 실적이 조금 모자라도 한 단계까지 오를 수 있어요. B→A부터는 지부장 추천, S 이상은 지부장 회의가 정해요.</p>
+    </article>
+    <article class="pwc wide rv" style="--pc:#9aa6cf">
+     <div class="tg">EVERYONE ELSE</div>
+     <h3>미각성 시민</h3>
+     <p class="one" style="margin:0">각성하지 않은 보통 사람이에요. 싸움에는 거의 끼지 못하지만, 방송을 보고 헌터에게 밥을 팔고 각성자와 친구가 되며 이야기는 그대로 이어져요. 만 20세가 되면 모두 각성 검사를 받고, 드물게 늦깎이로 깨어나기도 해요 — 이야기 속에서 당신이 깨어날 수도 있어요.</p>
+    </article>
+   </div>
+   <div class="cmp rv">
+    <div><h4>그래서, 누가 더 세요?</h4><p class="sm">결이 달라요. 마법소녀 · 빌런은 한 번에 내는 힘과 마력이 크고 필살기가 빨리 차요. 헌터는 오래 버텨요. 굳이 견주면 <b>헌터 SSS랭크가 동조율 80% 마법소녀쯤</b>이에요 — 헌터는 스테이시의 잔향만 받은 사람이거든요. 전투 화면의 힘도 이 눈금을 따라요.</p></div>
+    <div class="scale" id="scale" role="img" aria-label="헌터 랭크 F부터 SSS까지가 동조율 16%에서 80%에 놓이는 눈금"></div>
+   </div>
+   <dl class="gls">
+    <div class="rv"><dt>스테이시</dt><dd>1990년 3월 16일 한강에 떨어진 거대마석이에요. 지금도 한강 위에 떠 있어 서울 어디서나 보여요.</dd></div>
+    <div class="rv"><dt>데빌</dt><dd>스테이시의 마력이 이따금 만드는 검은 괴수예요. 주로 서울에 나타나고, 그때는 마법소녀와 빌런이 한 편이 돼요.</dd></div>
+    <div class="rv"><dt>게이트 · 범람</dt><dd>잔향이 고인 자리에 열리는 문이에요. 내버려 두면 넘쳐 마수가 쏟아져요(F~D 약 2주, C~A 약 1주, S 이상 약 3일).</dd></div>
+    <div class="rv"><dt>마수</dt><dd>게이트의 잔향이 짐승 모양으로 굳은 것이에요. 그 땅을 닮아서, 부산은 바다 생물이고 대구는 열기와 불이에요.</dd></div>
+    <div class="rv"><dt>마석</dt><dd>데빌과 마수가 남기는 힘의 결정이에요. 지부가 사들이고, 큰 것은 서울의 치어샵에서 거래돼요.</dd></div>
+    <div class="rv"><dt>아스트라 · 헌터넷</dt><dd>서울의 싸움을 생중계하는 방송국, 그리고 지방 헌터들이 의뢰를 받는 게시판이에요.</dd></div>
+    <div class="rv"><dt>스틱스</dt><dd>2030년 두 번째 별 「레테」에 감응했다가 정화로 힘을 내려놓은 사람들이에요. 손등에 자국 하나가 남았고, 지금은 보통 사람으로 살아요.</dd></div>
+    <div class="rv"><dt>아무도 죽지 않아요</dt><dd>가장 나쁜 결말은 능력 · 기억을 잃거나, 파산하거나, 활동이 정지되는 것이에요. 싸움에서 HP 0은 「전투 불능」이에요.</dd></div>
+   </dl>
+  </div>
+ </section>
+
  <section id="map" class="sec">
   <div class="wrap">
    <div class="eyebrow rv">MAP</div>
    <h2 class="h2 rv">열 개의 도시를 눌러 보세요</h2>
-   <p class="p rv">한강의 별빛은 전국으로 번졌다. 지역을 고르면 그곳의 결과 사람들이 옆에 나타난다.</p>
+   <p class="p rv">한강의 별빛은 전국으로 번졌다. 지역을 고르면 그곳의 결과 사람들이 옆에 나타나고, <b>사람을 누르면 자세한 소개</b>가 열린다.</p>
    <div class="mapbox">
     <div class="mapcol rv"><svg class="kmap" id="kmap" viewBox="-6 -4 224 268" role="group" aria-label="전국 지도"></svg><p class="mhint">점을 눌러 지역을 바꿔요</p></div>
     <div class="panel rv" id="panel" aria-live="polite"></div>
@@ -252,12 +426,28 @@ body.lit .snd{opacity:1;pointer-events:auto}
 
  <section id="system" class="sec">
   <div class="wrap">
-   <div class="eyebrow rv">SYSTEM</div>
-   <h2 class="h2 rv">손안의 2035 폰, 파티 턴제 전투</h2>
-   <div class="sys">
-    <div class="sysc rv"><img src="img/ui/phone.webp" alt="2035 폰 화면" loading="lazy"><div><h3>2035 폰</h3><ul><li>날짜 · 날씨 · 지금 있는 곳이 매 답변마다 이어진다</li><li>지도로 지역과 구 · 군을 오가고, 동네를 둘러본다</li><li>헌터넷 의뢰 · 아스트라 생방송 · 내 방송</li><li>사람 · 톡 · 가방 · 기록, 그리고 「내 기술」</li></ul></div></div>
-    <div class="sysc rv"><img src="img/ui/battle.webp" alt="전투 화면" loading="lazy"><div><h3>파티 턴제 전투</h3><ul><li>게이트 안 마수 · 서울의 데빌과 동료와 함께 싸운다</li><li>내가 이름과 효과를 정한 기술 · 필살기 컷인</li><li>마석과 아이템, 이긴 뒤 이야기로 이어지는 결과 보고</li><li>쓰러져도 끝나지 않는다 — 전투 불능과 후퇴</li></ul></div></div>
+   <div class="eyebrow rv">HOW TO PLAY</div>
+   <h2 class="h2 rv">손안의 2035 폰 사용법</h2>
+   <p class="p rv">답변마다 아래에 폰이 붙어 따라와요. 보기만 해도 지금 상황이 한눈에 들어오고, 단추를 누르면 폰이 알맞은 말을 대신 써서 보내요. 폰을 쓰지 않고 그냥 채팅으로 해도 괜찮아요.</p>
+   <ol class="flow">
+    <li class="rv"><b>1</b><h4>시작 설정</h4><p>첫 메시지 아래 폰에서 이름 · 성별 · 각성 여부를 정해요. 헌터면 첫 랭크(F~C), 마법소녀 · 빌런이면 동조율과 활동명. 「이 설정으로 시작」을 누르면 첫 장면이 열려요.</p></li>
+    <li class="rv"><b>2</b><h4>저절로 따라오는 폰</h4><p>AI가 답할 때마다 날짜 · 때 · 날씨 · 장소, HP · MP, 소지금, 함께 있는 사람, 의뢰가 알아서 바뀌어요. 따로 적어 둘 건 없어요.</p></li>
+    <li class="rv"><b>3</b><h4>누르면 대신 말해요</h4><p>이동 · 둘러보기 · 의뢰 받기 · 톡 · 방송 단추를 누르면 폰이 메시지를 써서 보내요. 루나톡이 보낼지 한 번 물으면 「확인」을 눌러요.</p></li>
+    <li class="rv"><b>4</b><h4>싸움은 전투 화면으로</h4><p>이야기에서 싸움이 벌어지면 답변 아래에 전투 화면이 떠요. 끝나면 「결과를 보고하고 이야기를 잇는다」를 눌러요.</p></li>
+   </ol>
+   <p class="note rv">단추는 <b>맨 아래 답변의 폰</b>에서 눌러요. 지난 답변의 폰은 그때의 기록이라 보기만 돼요.</p>
+
+   <div class="px rv" id="px">
+    <div class="pxtabs" id="pxtabs" role="tablist" aria-label="폰 화면 고르기"></div>
+    <div class="pxbody">
+     <div class="pximg"><img id="pximg" src="img/guide/setup.webp" alt="시작 설정 화면" width="720" height="1402"></div>
+     <div class="pxdesc" id="pxdesc" aria-live="polite"></div>
+    </div>
    </div>
+
+   <h3 class="h3 rv">파티 턴제 전투</h3>
+   <p class="p rv">게이트의 마수, 서울의 데빌과 동료들이 한 화면에서 싸워요. 파티는 나를 넣어 넷까지이고, 적의 힘은 게이트 랭크를 따라요. 힘은 랭크 · 동조율로 정해지고, 장비는 이야기로 써요.</p>
+   <div class="bx" id="bx"></div>
   </div>
  </section>
 
@@ -272,12 +462,15 @@ body.lit .snd{opacity:1;pointer-events:auto}
  </section>
 </main>
 
+<div class="pm" id="pm" hidden><div class="pmbg" data-x></div><div class="pmd" role="dialog" aria-modal="true" aria-labelledby="pmname"><button class="pmx" type="button" data-x aria-label="닫기">×</button><div id="pmc"></div></div></div>
+
 <footer><div class="wrap"><span>더 스테이시 (The Stacy) · 테마곡 「별이 떨어진 자리에서」</span><span><a href="https://raming316.github.io/stacy/">스테이시 세계관</a> · 마법소녀 · 헌터 · 2035</span></div></footer>
 
 <audio id="bgm" src="audio/theme.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-label="음악 켜고 끄기"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">음악</span></button>
 
 <script src="data.js"></script>
+<script src="people.js"></script>
 <script>
 (function(){
 var D=window.WIKI||{regions:[],people:{},starts:[]};
@@ -388,9 +581,11 @@ D.regions.forEach(function(r){
 svg+='<path class="seoulstar" d="M'+seoul.x+','+(seoul.y-9)+' l1.6,3.6 3.6,1.6 -3.6,1.6 -1.6,3.6 -1.6,-3.6 -3.6,-1.6 3.6,-1.6z"/>';
 $('#kmap').innerHTML=svg;
 var SHOW=10, cur='';
-function kindLine(p){ var s=p.k; if(p.k==='헌터'&&p.rk) s+=' '+p.rk+'랭크'; if(p.g&&p.k!=='마법소녀'&&p.k!=='빌런') s+=' · '+p.g+'세'; return s; }
-function card(p,i){ return '<div class="pc" style="animation-delay:'+(i*35)+'ms"><div class="av" style="--c:'+p.c+'">'+(p.f?'<img src="'+esc(p.f)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(p.f?'':'<span>'+esc(p.n.charAt(0))+'</span>')+'</div>'+
-  '<div class="pt"><b>'+esc(p.n)+(p.a?'<em>'+esc(p.a)+'</em>':'')+'</b><small>'+esc(kindLine(p))+'</small><p>'+esc(p.s)+'</p></div></div>'; }
+function grade(y){ return y>=85?'S':(y>=70?'A':(y>=55?'B':(y>=40?'C':'D'))); }
+function kindLine(p){ var s=p.k; if(p.k==='헌터'&&p.rk) s+=' '+p.rk+'랭크'; if(p.y) s+=' · 동조율 '+p.y+'%'; if(p.g&&p.k!=='마법소녀'&&p.k!=='빌런') s+=' · '+p.g+'세'; return s; }
+function avatar(p){ return '<div class="av" style="--c:'+p.c+'">'+(p.f?'<img src="'+esc(p.f)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(p.f?'':'<span>'+esc(p.n.charAt(0))+'</span>')+'</div>'; }
+function card(p,i){ return '<button class="pc" type="button" data-p="'+esc(p.n)+'" style="animation-delay:'+(i*35)+'ms" aria-label="'+esc(p.n)+' 자세히 보기">'+avatar(p)+
+  '<div class="pt"><b>'+esc(p.n)+(p.a?'<em>'+esc(p.a)+'</em>':'')+'</b><small>'+esc(kindLine(p))+'</small><p>'+esc(p.s)+'</p></div></button>'; }
 function pick(k,all){
  var r=RG[k]; if(!r) return; cur=k;
  document.querySelectorAll('.kmap .node').forEach(function(n){ n.classList.toggle('on',n.getAttribute('data-r')===k); });
@@ -400,7 +595,37 @@ function pick(k,all){
   '<div class="plist">'+list.map(card).join('')+'</div>'+(ps.length>list.length?'<button class="more" id="more" type="button">'+(ps.length-list.length)+'명 더 보기</button>':'');
  var pn=$('#panel'); pn.innerHTML=h; pn.style.setProperty('--rc',r.c);
  var mb=$('#more'); if(mb) mb.onclick=function(){ pick(k,true); };
+ pn.querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ openP(b.getAttribute('data-p'),b); }; });
 }
+
+/* ───── 인물 팝업 ───── */
+var PD=window.WIKI_D||{}, PI={}; // 이름 → {사람, 지역}
+Object.keys(D.people).forEach(function(rg){ D.people[rg].forEach(function(p){ PI[p.n]={p:p,r:rg}; }); });
+var pm=$('#pm'), pmc=$('#pmc'), pmBack=null, pmCur='';
+function relName(s){ // 「윤해솔 · 성유진」처럼 여럿이면 하나씩, 사람 문서가 있으면 단추로
+ return s.split(' · ').map(function(x){ x=x.trim(); return PI[x]?'<button type="button" class="rn" data-p="'+esc(x)+'">'+esc(x)+'</button>':'<span class="rn">'+esc(x)+'</span>'; }).join(' ');
+}
+function sec(t,body){ return body?'<section><h5>'+t+'</h5>'+body+'</section>':''; }
+function openP(n,from){
+ var e=PI[n]; if(!e) return; var p=e.p, d=PD[n]||{}; pmCur=n;
+ var tags='<span class="chip"><b>'+esc(e.r)+'</b></span><span class="chip">'+esc(p.k)+'</span>'+(p.k==='헌터'&&p.rk?'<span class="chip"><b>'+esc(p.rk)+'</b>랭크</span>':'')+
+  (p.y?'<span class="chip">동조율 <b>'+p.y+'%</b> · '+grade(p.y)+'</span>':'')+(p.g&&p.k!=='마법소녀'&&p.k!=='빌런'?'<span class="chip">'+p.g+'세</span>':'');
+ var q=(d.q||[]).map(function(x){ return '<div class="qt">「'+esc(x)+'」</div>'; }).join('');
+ var rel=(d.r||[]).map(function(x){ return '<li>'+relName(x[0])+esc(x[1])+'</li>'; }).join('');
+ var list=D.people[e.r]||[], i=list.indexOf(p), pv=list[(i-1+list.length)%list.length], nx=list[(i+1)%list.length];
+ pmc.innerHTML='<div class="pmh" style="--c:'+p.c+'">'+avatar(p)+'<div><h3 id="pmname">'+esc(p.n)+(p.a?'<em>'+esc(p.a)+'</em>':'')+'</h3><div class="tags">'+tags+'</div>'+(p.s?'<p class="sub">'+esc(p.s)+'</p>':'')+'</div></div>'+
+  '<div class="pmb" style="--c:'+p.c+'">'+sec('한눈에',d.p?'<p>'+esc(d.p)+'</p>':'')+sec('겉모습',d.l?'<p>'+esc(d.l)+'</p>':'')+
+  sec('성격 · 말투',(d.s?'<p>'+esc(d.s)+'</p>':'')+q)+sec('하는 일',d.j?'<p>'+esc(d.j)+'</p>':'')+sec('힘',d.w?'<p>'+esc(d.w)+'</p>':'')+
+  sec('2035년 지금',d.n?'<p>'+esc(d.n)+'</p>':'')+sec('만나는 곳',d.m?'<p>'+esc(d.m)+'</p>':'')+sec('관계',rel?'<ul class="rels">'+rel+'</ul>':'')+'</div>'+
+  (list.length>1?'<div class="pmn"><button type="button" data-p="'+esc(pv.n)+'">‹ '+esc(pv.n)+'</button><button type="button" data-p="'+esc(nx.n)+'">'+esc(nx.n)+' ›</button></div>':'');
+ pmc.querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ openP(b.getAttribute('data-p')); }; });
+ if(pm.hidden){ pmBack=from||document.activeElement; pm.hidden=false; document.body.classList.add('pmopen'); }
+ $('.pmd').scrollTop=0; $('.pmx').focus();
+}
+function closeP(){ if(pm.hidden) return; pm.hidden=true; document.body.classList.remove('pmopen'); if(pmBack&&pmBack.focus) pmBack.focus(); }
+pm.querySelectorAll('[data-x]').forEach(function(b){ b.onclick=closeP; });
+addEventListener('keydown',function(ev){ if(pm.hidden) return; if(ev.key==='Escape') closeP(); else if(ev.key==='Tab'){ // 팝업 안에서만 맴돌게
+ var f=pm.querySelectorAll('button'), a=f[0], z=f[f.length-1]; if(ev.shiftKey&&document.activeElement===a){ ev.preventDefault(); z.focus(); } else if(!ev.shiftKey&&document.activeElement===z){ ev.preventDefault(); a.focus(); } } });
 document.querySelectorAll('.kmap .node').forEach(function(n){
  var go=function(){ pick(n.getAttribute('data-r')); if(innerWidth<900) $('#panel').scrollIntoView({behavior:'smooth',block:'start'}); };
  n.addEventListener('click',go); n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
@@ -413,6 +638,44 @@ var SC={'카르멘':'#ffe7a3','커스텀':'#cfd6f5'};
 $('#starts').innerHTML=D.starts.map(function(s,i){ var c=(RG[s.r]&&RG[s.r].c)||SC[s.r]||'#9aa6cf';
  return '<div class="st rv" style="--sc:'+c+';transition-delay:'+(i%4*60)+'ms"><div class="r">'+esc(s.r)+'</div>'+(s.d?'<div class="d">'+esc(s.d)+'</div>':'')+'<p>'+esc(s.t)+'</p></div>'; }).join('');
 document.querySelectorAll('#starts .rv').forEach(function(el){ io.observe(el); });
+
+/* ───── 강함 눈금: 헌터 랭크(위) · 동조율 등급(아래) ───── */
+var RK=[['F',16],['E',24],['D',32],['C',40],['B',48],['A',56],['S',64],['SS',72],['SSS',80]], SG=[['D',0,40],['C',40,55],['B',55,70],['A',70,85],['S',85,100]];
+$('#scale').innerHTML='<div class="tr"></div>'+RK.map(function(x,i){ return '<span class="hk'+(i%2?' alt':'')+'" style="left:'+x[1]+'%">'+x[0]+'</span>'; }).join('')+
+ SG.map(function(x){ return '<span class="sg" style="left:'+x[1]+'%;width:'+(x[2]-x[1])+'%">'+x[0]+'</span>'; }).join('')+
+ '<span class="eq" style="left:80%"><span>헌터 SSS ≈ 동조율 80%</span></span>';
+
+/* ───── 폰 사용법 ───── */
+var PX=[
+ {k:'setup',i:'⚙',t:'시작 설정',g:'linear-gradient(160deg,#ffc9a8,#ff7aa2)',h:'첫 메시지에서 나를 정해요',d:['이 세계에서 쓸 <b>이름</b>과 성별을 적어요.','<b>각성 여부</b> — 지방에서 시작하면 미각성 시민 · 헌터, 서울에서 시작하면 마법소녀 · 빌런까지 고를 수 있어요. 카르멘으로 시작하면 헌터 생도예요.','헌터는 <b>첫 랭크</b>를 F~C에서, 마법소녀 · 빌런은 <b>동조율</b> 숫자와 <b>활동명</b>을 정해요(활동명을 비우면 이야기 속에서 정해요). 마법소녀는 여성만 될 수 있어요.','커스텀 시작은 지역과 사정을 직접 적어요.'],m:'[시작 설정] 시작: 대구 · 이름: 서윤 · 성별: 여 · 신분: 헌터 D랭크 · 지역: 대구'},
+ {k:'home',i:'⌂',t:'홈',g:'linear-gradient(160deg,#8fb6ff,#6a5cff)',h:'지금의 나를 한눈에',d:['날짜 · 시계 · 날씨, 그리고 <b>지금 있는 곳</b>.','내 카드 — 신분과 랭크(또는 동조율), <b>HP · MP</b>, <b>소지금</b>.','<b>함께 있는 사람</b>과 호감 하트, 같이 다니는 동료.','<b>내 기술</b> — 「✎ 바꾸기」로 기술 세 개의 이름과 효과를 정해요. 일반 기술 둘(단일 공격 · 광역 공격 · 묶기 · 방어막 · 회복 · 전체 회복)과 필살기 하나(공격 · 치유). 전투 화면과 AI 모두에 반영돼요.']},
+ {k:'map',i:'⌖',t:'지도',g:'linear-gradient(160deg,#6ee7b7,#13a383)',h:'어디로든 갈 수 있어요',d:['<b>지역 이동</b> — 열 지역 가운데 한 곳으로. 기차 · 비행기로 걸리는 시간이 적혀 있어요. 제주 · 독도는 날씨 때문에 못 갈 때도 있어요.','<b>○○ 안에서 이동</b> — 같은 지역의 구 · 군으로(30분 안팎).','<b>이 근처 둘러보기</b> — 하던 대화를 마무리하고 동네를 걸으며 명소와 사람, 오늘의 일을 보여 줘요.','지역마다 지부와 게이트 랭크 범위도 볼 수 있어요.'],m:'[둘러보기] 대구 중구 — 이 근처를 둘러본다'},
+ {k:'quest',i:'✦',t:'헌터넷',g:'linear-gradient(160deg,#ffc36b,#ff5d7a)',h:'헌터의 의뢰 게시판',d:['지금 있는 지역의 의뢰 — 종류(토벌 · 안정화 · 범람 대응 · 조사 · 길잡이 · 호위), 랭크, 장소, 보수, <b>범람까지 남은 날</b>.','「<b>의뢰 받기</b>」를 누르면 그 일을 맡아 이야기가 이어져요.','의뢰는 그 구 · 군의 게이트 범위 안에서만 나오고, 내 랭크보다 크게 높은 일은 지부가 말려요. 끝낸 의뢰가 쌓이면 승급 심사를 받을 수 있어요.'],m:'[의뢰 받기] 토벌 / D / 대구 동구 / 팔공산 동화사 길 불꽃 여우 무리 / 70만 원'},
+ {k:'astra',i:'▶',t:'아스트라',g:'linear-gradient(160deg,#ff9ad5,#8b5cf6)',h:'서울의 싸움을 생중계로',d:['길드마다 방송표가 있고, 요일 · 시간 · 비 · 데빌 경보에 따라 <b>지금 생방송</b>이 떠요.','생방송 보기 · 지난 방송 다시 보기 · 채팅 · <b>1만 / 5만 / 10만 원 후원</b>.','<b>내 방송</b> — 마법소녀 · 빌런은 아스트라에서, 헌터는 SNS로 직접 방송을 켜요. 시청자 · 채팅 · 후원이 쌓이고, 끌 때 후원금이 소지금에 들어와요.'],m:'[아스트라] 블룸 아워(블룸 앙상블) — 생방송을 튼다'},
+ {k:'people',i:'♥',t:'사람',g:'linear-gradient(160deg,#ff9ec4,#f0447c)',h:'만난 사람과 호감',d:['하트 다섯 칸 — <b>낯섦 → 아는 사이 → 친구 → 신뢰 → 특별</b>. 한 장면에 조금씩 오르내려요.','「<b>톡 보내기</b>」로 멀리 있는 사람에게도 말을 걸어요.','친구가 되면 동료로 함께 다닐 수 있고, 신뢰가 쌓이면 다른 지역까지 며칠 따라오거나 집에서 재워 주기도 해요.'],m:'[톡] 허다온에게: 내일 팔공산 같이 갈래?'},
+ {k:'bag',i:'▣',t:'가방',g:'linear-gradient(160deg,#ffe48f,#e89a2c)',h:'소지금과 물건',d:['<b>소지금</b>과 가진 물건 — 잔향 약재(HP를 크게 채워요), 마석(지부가 사들여요), 등록증 같은 것.','전투 화면의 「<b>아이템</b>」에서 꺼내 써요.','돈은 의뢰 보수 · 마석 · 방송 후원으로 벌고, 밥 · 차비 · 숙소에 써요.']},
+ {k:'log',i:'☰',t:'기록',g:'linear-gradient(160deg,#b6c0e6,#5a6696)',h:'지나온 일',d:['있었던 일이 <b>날짜와 함께</b> 남아요(30개까지).','승급(「승급 — D → C랭크」), 동조율 변화, 방송 결과와 후원도 적혀요.','날짜는 거꾸로 가지 않아서, 며칠이 지나도 폰이 그대로 이어 가요.']}
+];
+$('#pxtabs').innerHTML=PX.map(function(t,i){ return '<button type="button" role="tab" data-i="'+i+'" style="--g:'+t.g+'"><i>'+t.i+'</i>'+esc(t.t)+'</button>'; }).join('');
+var pxImg=$('#pximg');
+pxImg.addEventListener('load',function(){ pxImg.classList.toggle('long',pxImg.naturalHeight/pxImg.naturalWidth>2.3); pxImg.classList.remove('fade'); });
+function pxShow(i){ var t=PX[i];
+ $('#pxtabs').querySelectorAll('button').forEach(function(b,j){ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false'); });
+ var src='img/guide/'+t.k+'.webp'; if(pxImg.getAttribute('src')!==src){ pxImg.classList.add('fade'); pxImg.setAttribute('src',src); } pxImg.alt=t.t+' 화면';
+ $('#pxdesc').innerHTML='<div class="pxk">'+esc(t.t)+'</div><h4>'+esc(t.h)+'</h4><ul class="facts">'+t.d.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
+  (t.m?'<div class="pxm"><span>누르면 이렇게 보내요</span><code>'+esc(t.m)+'</code></div>':'');
+}
+$('#pxtabs').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ pxShow(+b.getAttribute('data-i')); }; });
+pxShow(0);
+setTimeout(function(){ PX.forEach(function(t){ var im=new Image(); im.src='img/guide/'+t.k+'.webp'; }); },3000);
+
+/* ───── 전투 단계 ───── */
+var BX=[['b_start','싸울지 정해요','「싸운다 · 도망친다 · 자동 전투」. 자동 전투는 끝까지 알아서 싸워요. 우두머리가 있으면 도망치기 어려워요.'],
+ ['b_actor','한 사람씩 행동을 골라요','동료마다 「공격 · 스킬 · 방어 · 아이템」. 파티는 함께 다니는 사람 가운데 나를 넣어 넷까지예요.'],
+ ['b_skill','내가 정한 기술로','「스킬」은 폰 홈에서 정한 내 기술이에요. MP를 쓰고, 필살기는 TP가 100이 되면 열려요.'],
+ ['b_win','결과를 보고하고 이야기로','쓰러뜨린 적 · 얻은 마석 · 남은 HP가 나와요. 「▶ 결과를 보고하고 이야기를 잇는다」. 모두 쓰러져도 죽지 않고 물러나요.']];
+$('#bx').innerHTML=BX.map(function(b,i){ return '<figure class="rv" style="transition-delay:'+(i*70)+'ms"><img src="img/guide/'+b[0]+'.webp" alt="'+esc(b[1])+' — 전투 화면" loading="lazy" width="720" height="876"><figcaption><b><em>'+(i+1)+'</em>'+esc(b[1])+'</b><p>'+esc(b[2])+'</p></figcaption></figure>'; }).join('');
+document.querySelectorAll('#bx .rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
