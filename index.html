@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>더 스테이시 (The Stacy) — 별이 떨어진 지 45년, 2035 한국</title>
-<meta name="description" content="1990년 한강에 별이 떨어졌다. 마법소녀와 빌런의 서울, 헌터의 아홉 지역. 열 개의 도시와 147명이 사는 2035년의 한국 — 더 스테이시(The Stacy).">
+<meta name="description" content="1990년 한강에 별이 떨어졌다. 마법소녀와 빌런의 서울, 헌터의 아홉 지역. 열 개의 도시와 148명이 사는 2035년의 한국 — 더 스테이시(The Stacy).">
 <meta property="og:title" content="더 스테이시 (The Stacy)">
-<meta property="og:description" content="열 개의 도시와 147명이 사는 2035년의 한국. 당신은 처음 온 사람이다.">
+<meta property="og:description" content="열 개의 도시와 148명이 사는 2035년의 한국. 당신은 처음 온 사람이다.">
 <meta property="og:image" content="https://raming316.github.io/thestacy/img/bg/seoul.webp">
 <meta property="og:url" content="https://raming316.github.io/thestacy/">
 <meta name="theme-color" content="#050814">
@@ -136,6 +136,7 @@ section{position:relative}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}
 .av{flex:none;width:46px;height:46px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--c),#1a2350);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#0b1020;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .av img{width:100%;height:100%;object-fit:cover}
+.av.mys{background:radial-gradient(circle at 50% 40%,rgba(143,211,255,.35),#0d1636 70%);color:#dff3ff;text-shadow:0 0 10px #8fd3ff;box-shadow:0 0 0 1px rgba(143,211,255,.45),0 0 14px rgba(143,211,255,.25)}
 .pt{min-width:0}
 .pt b{display:block;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt b em{font-style:normal;font-weight:500;color:var(--acc);font-size:12px;margin-left:5px}
@@ -315,7 +316,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
   <div class="wrap hero-tx">
    <div class="kick">THE STACY · 더 스테이시</div>
    <h1 class="h1">별이 떨어진 지 <span style="white-space:nowrap">45년,</span><br><em>2035</em> 한국</h1>
-   <p class="lead">한강 위에 떠 있는 거대마석 스테이시. 그 빛에 감응한 마법소녀와 빌런은 서울에서 싸움을 방송하고, 전국에 퍼진 잔향은 아홉 지역에 게이트를 열어 헌터를 낳았다. 열 개의 도시와 <b id="cnt">147</b>명이 사는 이 세계에, 당신은 처음 온 사람이다.</p>
+   <p class="lead">한강 위에 떠 있는 거대마석 스테이시. 그 빛에 감응한 마법소녀와 빌런은 서울에서 싸움을 방송하고, 전국에 퍼진 잔향은 아홉 지역에 게이트를 열어 헌터를 낳았다. 열 개의 도시와 <b id="cnt">148</b>명이 사는 이 세계에, 당신은 처음 온 사람이다.</p>
    <div class="cta"><a class="btn pri" href="#play">루나톡에서 시작하기</a><a class="btn" href="#power">처음이라면</a><a class="btn" href="#map">전국 지도 보기</a></div>
   </div>
   <div class="scue">SCROLL</div>
@@ -469,8 +470,8 @@ body.lit .snd{opacity:1;pointer-events:auto}
 <audio id="bgm" src="audio/theme.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-label="음악 켜고 끄기"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">음악</span></button>
 
-<script src="data.js"></script>
-<script src="people.js"></script>
+<script src="data.js?v=20261204c"></script><!-- 데이터를 바꾸면 v를 올림(GitHub Pages 10분 캐시) -->
+<script src="people.js?v=20261204c"></script>
 <script>
 (function(){
 var D=window.WIKI||{regions:[],people:{},starts:[]};
@@ -583,7 +584,8 @@ $('#kmap').innerHTML=svg;
 var SHOW=10, cur='';
 function grade(y){ return y>=85?'S':(y>=70?'A':(y>=55?'B':(y>=40?'C':'D'))); }
 function kindLine(p){ var s=p.k; if(p.k==='헌터'&&p.rk) s+=' '+p.rk+'랭크'; if(p.y) s+=' · 동조율 '+p.y+'%'; if(p.g&&p.k!=='마법소녀'&&p.k!=='빌런') s+=' · '+p.g+'세'; return s; }
-function avatar(p){ return '<div class="av" style="--c:'+p.c+'">'+(p.f?'<img src="'+esc(p.f)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(p.f?'':'<span>'+esc(p.n.charAt(0))+'</span>')+'</div>'; }
+function avatar(p){ if(p.m) return '<div class="av mys" style="--c:'+p.c+'"><span>?</span></div>'; // 정체를 숨긴 사람
+ return '<div class="av" style="--c:'+p.c+'">'+(p.f?'<img src="'+esc(p.f)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(p.f?'':'<span>'+esc(p.n.charAt(0))+'</span>')+'</div>'; }
 function card(p,i){ return '<button class="pc" type="button" data-p="'+esc(p.n)+'" style="animation-delay:'+(i*35)+'ms" aria-label="'+esc(p.n)+' 자세히 보기">'+avatar(p)+
   '<div class="pt"><b>'+esc(p.n)+(p.a?'<em>'+esc(p.a)+'</em>':'')+'</b><small>'+esc(kindLine(p))+'</small><p>'+esc(p.s)+'</p></div></button>'; }
 function pick(k,all){
@@ -631,7 +633,7 @@ document.querySelectorAll('.kmap .node').forEach(function(n){
  n.addEventListener('click',go); n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
 });
 pick('서울');
-$('#cnt').textContent=D.total||147;
+$('#cnt').textContent=D.total||148;
 
 /* ───── 시작 장면 ───── */
 var SC={'카르멘':'#ffe7a3','커스텀':'#cfd6f5'};
