@@ -198,6 +198,43 @@ section{position:relative}
 .gls div{padding:16px 16px 14px;border-radius:16px;background:rgba(12,18,44,.6);border:1px solid var(--line)}
 .gls dt{font-weight:800;color:#fff;font-size:14.5px;margin-bottom:4px}
 .gls dd{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+.wh{margin-top:36px}
+.whp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 38px;align-items:start;padding:14px 10px 8px;animation:whin .32s ease}
+.whp[hidden]{display:none}
+@keyframes whin{from{opacity:0;transform:translateY(8px)}}
+.whp .hd{grid-column:1/-1}
+.whp .tg{font-family:var(--en);font-size:10.5px;letter-spacing:.24em;color:var(--pc)}
+.whp h3{margin:6px 0 6px;font-family:var(--ttl);font-weight:400;font-size:clamp(22px,2.6vw,29px);line-height:1.2}
+.whp h4{margin:20px 0 6px;font-size:14.5px;color:#fff}
+.whp>div>h4:first-child{margin-top:0}
+.whp .one{margin:0 0 12px;color:#e6ebff;font-size:14.5px;max-width:760px}
+.whp .one b{color:#fff}
+.whp .sm.dim{margin-top:12px}
+.lk{appearance:none;border:none;background:none;padding:0;font:inherit;font-weight:700;color:var(--pc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lk:hover{color:#fff}
+.chain{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 2px}
+.chain span{position:relative;padding:8px 13px;border-radius:10px;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.4);color:#fff;font-size:13px;font-weight:700;line-height:1.3}
+.chain span small{display:block;font-weight:500;font-size:10.5px;color:#d9c8ff}
+.chain span+span::before{content:'→';position:absolute;left:-17px;top:50%;transform:translateY(-50%);color:#b48cff;font-weight:400}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 12px}
+.wk div{border-radius:10px;padding:8px 2px 7px;text-align:center;background:rgba(143,211,255,.07);border:1px solid rgba(143,211,255,.2)}
+.wk div.hot{background:rgba(143,211,255,.2);border-color:rgba(143,211,255,.6)}
+.wk div.off{background:rgba(255,255,255,.03);border-color:var(--line)}
+.wk b{display:block;font-weight:900;font-size:14px;color:#fff}
+.wk span{display:block;margin-top:3px;font-size:11px;color:#d6ecff;line-height:1.3;word-break:keep-all}
+.wk div.off span{color:var(--dim)}
+.wk small{display:block;font-size:10px;color:#a9d6f5}
+.cal{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cal li{padding:8px 11px;border-radius:10px;background:rgba(12,18,44,.6);border:1px solid var(--line);color:var(--sub);font-size:13px;line-height:1.45}
+.cal b{display:block;font-family:var(--en);font-size:11.5px;letter-spacing:.06em;color:var(--pc)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.duo div{padding:12px 13px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid var(--line)}
+.duo div:first-child{border-color:rgba(217,210,240,.55)}
+.duo b{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.duo span{color:var(--sub);font-size:13px;line-height:1.6}
+.duo em{font-style:normal;color:#fff;font-weight:700}
+@media (max-width:860px){.whp{grid-template-columns:1fr;gap:0}.whp>div+div{margin-top:20px}.whp .hd+div{margin-top:0}}
+@media (max-width:520px){.wk{grid-template-columns:repeat(4,minmax(0,1fr))}.duo{grid-template-columns:1fr}.whp{padding:10px 4px 6px}}
 @media (max-width:980px){.gls{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}}
 @media (max-width:860px){.pw{grid-template-columns:1fr}}
 @media (max-width:520px){.ladder{grid-template-columns:repeat(5,minmax(0,1fr))}.gls{grid-template-columns:1fr}.pwc{padding:22px 18px}.scale .hk.alt{color:transparent}}
@@ -379,52 +416,193 @@ body.lit .snd{opacity:1;pointer-events:auto}
   <div class="wrap">
    <div class="eyebrow rv">FIRST TIME</div>
    <h2 class="h2 rv">처음이라면, 이것만 알면 돼요</h2>
-   <p class="p rv">앞 작품을 몰라도 괜찮아요. 이 세계의 사람은 셋 중 하나예요 — 스테이시의 마력에 직접 감응한 <b>마법소녀 · 빌런</b>, 그 잔향으로 깨어난 <b>헌터</b>, 아직 깨어나지 않은 <b>시민</b>. 시작할 때 폰에서 고르고, 이야기 속에서 깨어날 수도 있어요.</p>
-   <div class="pw">
-    <article class="pwc rv" style="--pc:#ff8fb1">
-     <div class="tg">SEOUL · SYNC RATE</div>
-     <h3>마법소녀 · 빌런 — 동조율</h3>
-     <p class="one">스테이시의 마력에 직접 감응한 사람이에요. 거의 서울에 살아요.</p>
-     <ul class="facts">
-      <li>변신해야 힘을 써요. 저마다 <b>활동명</b>과 변신할 때 외치는 <b>변신 멘트</b>가 있어요.</li>
-      <li>각성한 때의 모습으로 늙지 않아요. 동조율이 40대 후반부터 떨어져 대개 50세 전후에 은퇴해요.</li>
-      <li>마법소녀는 여성, 빌런은 성별과 상관없어요. 마음이 무너진 마법소녀가 빌런이 되기도 해요.</li>
-      <li>빌런은 악당이 아니에요. 「사람을 해치지 않는다」는 <b>공생 합의</b> 아래, 마법소녀와의 싸움을 방송하는 한쪽 편이에요.</li>
-     </ul>
-     <h4>동조율이란?</h4>
-     <p class="sm">스테이시와 얼마나 맞는지를 <b>0~100%</b>로 잰 값이에요. 높을수록 최대 마력이 크고 변신에 드는 마력이 적어요. 등급이 함께 붙어요.</p>
-     <div class="sync" role="img" aria-label="동조율 등급: 39% 이하 D, 40~54% C, 55~69% B, 70~84% A, 85% 이상 S">
-      <div class="sbar"><i style="flex:40;--a:.12">D<small>~39%</small></i><i style="flex:15;--a:.24">C<small>40~54</small></i><i style="flex:15;--a:.38">B<small>55~69</small></i><i style="flex:15;--a:.56">A<small>70~84</small></i><i style="flex:15;--a:.82">S<small>85~</small></i></div>
-      <div class="smark" style="left:91%"><span>91% · 2030년 서울 현역 최고</span></div>
+   <p class="p rv">앞 작품을 몰라도 괜찮아요. 이 세계의 사람은 셋 중 하나예요 — 스테이시의 마력에 직접 감응한 <b>마법소녀 · 빌런</b>, 그 잔향으로 깨어난 <b>헌터</b>, 아직 깨어나지 않은 <b>시민</b>. 헌터를 기르는 하늘 섬 <b>카르멘 아카데미</b>와, 2030년 두 번째 별이 남긴 <b>스틱스</b>도 있어요. 아래 단추를 눌러 하나씩 보세요.</p>
+   <div class="px wh rv" id="wh">
+    <div class="pxtabs" id="whtabs" role="tablist" aria-label="누구에 대해 볼지 고르기">
+     <button type="button" role="tab" data-k="mg" style="--g:linear-gradient(160deg,#ffc0d6,#ff6f9f)"><i>★</i>마법소녀</button>
+     <button type="button" role="tab" data-k="vl" style="--g:linear-gradient(160deg,#c9a6ff,#7a3fe0)"><i>◆</i>빌런</button>
+     <button type="button" role="tab" data-k="ht" style="--g:linear-gradient(160deg,#8fe6c3,#13a383)"><i>▲</i>헌터</button>
+     <button type="button" role="tab" data-k="cv" style="--g:linear-gradient(160deg,#c3cbea,#6672a3)"><i>●</i>미각성 시민</button>
+     <button type="button" role="tab" data-k="ac" style="--g:linear-gradient(160deg,#a9dcff,#3b82f6)"><i>◎</i>카르멘 아카데미</button>
+     <button type="button" role="tab" data-k="st" style="--g:linear-gradient(160deg,#f1ecff,#a79fc4)"><i>◇</i>레테 · 스틱스</button>
+    </div>
+
+    <article class="whp" data-k="mg" role="tabpanel" style="--pc:#ff8fb1">
+     <div class="hd">
+      <div class="tg">SEOUL · MAGICAL GIRL</div>
+      <h3>마법소녀 — 변신하고, 방송으로 싸워요</h3>
+      <p class="one">스테이시의 마력에 직접 감응한 여성이에요. 거의 서울에 살아요.</p>
      </div>
-     <h4>어떻게 바뀌나요?</h4>
-     <p class="sm">해마다 4월 셋째 주에 정기 측정을 하고, 큰 싸움이나 마음이 크게 바뀐 뒤에도 다시 재요. 한 번에 1~3%(많아야 5%)씩 오르고, 한 해에 10% 넘게 오르는 일은 거의 없어요. 오래 변신하지 않거나 마음이 흔들리면 1~2% 내려가기도 해요.</p>
-     <p class="sm dim">각성하면 관리국에 등록해요(마법소녀는 용산, 빌런은 동작). 그날 동조율을 재고, 자기만의 활동명과 변신 멘트가 생겨요.</p>
-    </article>
-    <article class="pwc rv" style="--pc:#5fd3a6">
-     <div class="tg">REGIONS · HUNTER RANK</div>
-     <h3>헌터 — 랭크 F~SSS</h3>
-     <p class="one">게이트에 고인 스테이시의 잔향으로 깨어난 사람이에요. 서울 밖 아홉 지역에 있어요.</p>
-     <ul class="facts">
-      <li>변신하지 않고 무기로 싸워요(검 · 창 · 활 · 총 · 맨주먹, 잔향을 다루는 마법).</li>
-      <li>마법소녀 · 빌런과 결이 다른 각성자라 <b>빌런도, 데빌도 되지 않아요.</b> 동조율도 없어요.</li>
-      <li>보통 사람처럼 나이 들어 40대 중반에 은퇴해요.</li>
-      <li>각성하면 지부에 등록하고, <b>잔향 측정기</b>로 몸에 머문 잔향을 재서 첫 랭크를 받아요. 그날부터 헌터넷 의뢰를 받을 수 있어요.</li>
-     </ul>
-     <h4>랭크와 의뢰 한 건의 보수</h4>
-     <div class="ladder" aria-label="헌터 랭크별 의뢰 보수">
-      <div style="--i:0"><b>F</b><span>10~<wbr>30만</span></div><div style="--i:1"><b>E</b><span>30~<wbr>60만</span></div><div style="--i:2"><b>D</b><span>50~<wbr>100만</span></div>
-      <div style="--i:3"><b>C</b><span>100~<wbr>200만</span></div><div style="--i:4"><b>B</b><span>200~<wbr>400만</span></div><div style="--i:5"><b>A</b><span>400~<wbr>800만</span></div>
-      <div style="--i:6"><b>S</b><span>800~<wbr>1,500만</span></div><div style="--i:7"><b>SS</b><span>1,500만~</span></div><div style="--i:8"><b>SSS</b><span>지도에 없는 문</span></div>
+     <div>
+      <ul class="facts">
+       <li>변신해야 힘을 써요. 저마다 <b>활동명</b>과 변신할 때 외치는 <b>변신 멘트</b>가 있어요.</li>
+       <li>기술은 일반 둘과 <b>필살기</b> 하나예요. 한 번에 내는 힘이 커요.</li>
+       <li>각성한 때의 모습으로 늙지 않아요. 동조율이 40대 후반부터 떨어져 대개 50세 전후에 은퇴하고, 간부 · 교관 · 해설자가 돼요.</li>
+       <li>관리국(용산)이나 길드에 들어가요 — 치유와 복구의 <b>블룸 앙상블</b>(도봉), 음악과 미술의 <b>트와일라잇 아틀리에</b>(마포), 전통파 <b>루나릭스</b>(성동).</li>
+       <li>빌런과의 싸움을 <b>아스트라</b>로 생중계해요. 시청자 후원과 마석이 수입이에요.</li>
+       <li>마음이 무너지면 빌런이 되기도 해요. 반대로 돌아오는 길은 훨씬 어려워요.</li>
+      </ul>
+      <p class="sm dim">각성하면 용산의 마법소녀 관리국에 등록해요. 그날 동조율을 재고, 자기만의 활동명과 변신 멘트가 생겨요.</p>
      </div>
-     <p class="sm dim">게이트에도 같은 랭크가 붙고, 구 · 군마다 열리는 범위가 달라요(예: 부산 영도구 B~SS). 아래 지도의 「게이트」에서 지역마다 볼 수 있어요. 범람 대응 의뢰는 보수가 1.5배예요.</p>
-     <h4>어떻게 오르나요? — 랭크는 내려가지 않아요</h4>
-     <p class="sm">지금 랭크의 의뢰를 <b>F→E 3건 · E→D 5건 · D→C 8건 · C→B 10건</b>(C→B는 우두머리 토벌 한 번 더) 끝내면 승급 심사를 신청해요. 심사는 한 단계 위 게이트를 감독관과 함께 통과하는 것이에요. 4월 둘째 주 재심사에서는 실적이 조금 모자라도 한 단계까지 오를 수 있어요. B→A부터는 지부장 추천, S 이상은 지부장 회의가 정해요.</p>
+     <div>
+      <h4>동조율이란?</h4>
+      <p class="sm">스테이시와 얼마나 맞는지를 <b>0~100%</b>로 잰 값이에요. 높을수록 최대 마력이 크고 변신에 드는 마력이 적어요. 등급이 함께 붙어요.</p>
+      <div class="sync" role="img" aria-label="동조율 등급: 39% 이하 D, 40~54% C, 55~69% B, 70~84% A, 85% 이상 S">
+       <div class="sbar"><i style="flex:40;--a:.12">D<small>~39%</small></i><i style="flex:15;--a:.24">C<small>40~54</small></i><i style="flex:15;--a:.38">B<small>55~69</small></i><i style="flex:15;--a:.56">A<small>70~84</small></i><i style="flex:15;--a:.82">S<small>85~</small></i></div>
+       <div class="smark" style="left:91%"><span>91% · 2030년 서울 현역 최고</span></div>
+      </div>
+      <h4>어떻게 바뀌나요?</h4>
+      <p class="sm">해마다 4월 셋째 주에 정기 측정을 하고, 큰 싸움이나 마음이 크게 바뀐 뒤에도 다시 재요. 한 번에 1~3%(많아야 5%)씩 오르고, 한 해에 10% 넘게 오르는 일은 거의 없어요. 오래 변신하지 않거나 마음이 흔들리면 1~2% 내려가기도 해요.</p>
+     </div>
     </article>
-    <article class="pwc wide rv" style="--pc:#9aa6cf">
-     <div class="tg">EVERYONE ELSE</div>
-     <h3>미각성 시민</h3>
-     <p class="one" style="margin:0">각성하지 않은 보통 사람이에요. 싸움에는 거의 끼지 못하지만, 방송을 보고 헌터에게 밥을 팔고 각성자와 친구가 되며 이야기는 그대로 이어져요. 만 20세가 되면 모두 각성 검사를 받고, 드물게 늦깎이로 깨어나기도 해요 — 이야기 속에서 당신이 깨어날 수도 있어요.</p>
+
+    <article class="whp" data-k="vl" role="tabpanel" style="--pc:#b48cff" hidden>
+     <div class="hd">
+      <div class="tg">SEOUL · VILLAIN</div>
+      <h3>빌런 — 악당이 아니라, 싸움의 다른 한쪽</h3>
+      <p class="one">어두운 마음을 품은 채 스테이시의 마력에 감응한 사람이에요. 성별과 상관없고, 거의 서울에 살아요.</p>
+     </div>
+     <div>
+      <ul class="facts">
+       <li>「사람을 해치지 않는다」는 <b>공생 합의</b> 아래, 마법소녀와의 싸움을 방송하는 한쪽 편이에요.</li>
+       <li>감정에 솔직해지고, 본능을 다 억누르지는 못해요.</li>
+       <li>변신 · 활동명 · 변신 멘트 · 늙지 않는 몸은 마법소녀와 같아요. 힘도 똑같이 <button type="button" class="lk" data-go="mg">동조율</button>로 재요.</li>
+       <li>관리국(동작)이나 길드에 들어가요 — 마음을 흔드는 <b>베일드 하트</b>(강남), 욕을 먹으며 즐기는 <b>블랙 홀릭</b>(영등포), 싸움 자체를 즐기는 <b>마기 피어</b>(서초).</li>
+       <li>검은 괴수 <b>데빌</b>이 나타나면 마법소녀와 한 편이 돼요.</li>
+      </ul>
+      <p class="sm dim">각성하면 동작의 빌런 관리국에 등록해요. 그날 동조율을 재고, 활동명과 변신 멘트가 생겨요.</p>
+     </div>
+     <div>
+      <h4>싸움에서 지면?</h4>
+      <p class="sm">마법소녀에게 사로잡히면 빌런 관리국에 넘겨져 한동안 <b>활동이 정지</b>되고, 기간이 끝나면 풀려나요. 방송에서는 이 순간에 시청자가 가장 많이 몰려요.</p>
+      <h4>넘으면 안 되는 선 — 2차 공생 합의</h4>
+      <p class="sm">사람을 다치게 하거나 대피를 무시한 싸움은 두 관리국이 함께 판정해요. 마법소녀 길드도 똑같이 적용받아요.</p>
+      <div class="chain"><span>경고</span><span>아스트라 송출 정지<small>최대 석 달</small></span><span>길드 인허가 정지</span></div>
+      <p class="sm dim">한 해에 경고가 셋 쌓이면 송출이 정지돼요. 정식 제재는 아직 한 번도 없어서, 누가 처음이 될지가 2035년 서울의 내기거리예요.</p>
+     </div>
+    </article>
+
+    <article class="whp" data-k="ht" role="tabpanel" style="--pc:#5fd3a6" hidden>
+     <div class="hd">
+      <div class="tg">REGIONS · HUNTER RANK</div>
+      <h3>헌터 — 랭크 F~SSS</h3>
+      <p class="one">게이트에 고인 스테이시의 잔향으로 깨어난 사람이에요. 서울 밖 아홉 지역에 있어요.</p>
+     </div>
+     <div>
+      <ul class="facts">
+       <li>변신하지 않고 무기로 싸워요(검 · 창 · 활 · 총 · 맨주먹, 잔향을 다루는 마법).</li>
+       <li>마법소녀 · 빌런과 결이 다른 각성자라 <b>빌런도, 데빌도 되지 않아요.</b> 동조율도 없어요.</li>
+       <li>보통 사람처럼 나이 들어 40대 중반에 은퇴해요.</li>
+       <li>각성하면 지부에 등록하고, <b>잔향 측정기</b>로 몸에 머문 잔향을 재서 첫 랭크를 받아요. 그날부터 헌터넷 의뢰를 받을 수 있어요.</li>
+       <li>싸움이 쇼가 아니라 <b>생업</b>이에요. 소방관이나 구조대 같은 직업이라, 방송하는 헌터는 드물어요.</li>
+       <li>어느 관리국에도 기대지 않는 <b>헌터 연합</b>(본부 대전)이 아홉 지부를 꾸려요. 체계적으로 배우려면 <button type="button" class="lk" data-go="ac">카르멘 아카데미</button>에 들어가요.</li>
+      </ul>
+     </div>
+     <div>
+      <h4>랭크와 의뢰 한 건의 보수</h4>
+      <div class="ladder" aria-label="헌터 랭크별 의뢰 보수">
+       <div style="--i:0"><b>F</b><span>10~<wbr>30만</span></div><div style="--i:1"><b>E</b><span>30~<wbr>60만</span></div><div style="--i:2"><b>D</b><span>50~<wbr>100만</span></div>
+       <div style="--i:3"><b>C</b><span>100~<wbr>200만</span></div><div style="--i:4"><b>B</b><span>200~<wbr>400만</span></div><div style="--i:5"><b>A</b><span>400~<wbr>800만</span></div>
+       <div style="--i:6"><b>S</b><span>800~<wbr>1,500만</span></div><div style="--i:7"><b>SS</b><span>1,500만~</span></div><div style="--i:8"><b>SSS</b><span>지도에 없는 문</span></div>
+      </div>
+      <p class="sm dim">게이트에도 같은 랭크가 붙고, 구 · 군마다 열리는 범위가 달라요(예: 부산 영도구 B~SS). 아래 지도의 「게이트」에서 지역마다 볼 수 있어요. 범람 대응 의뢰는 보수가 1.5배예요.</p>
+      <h4>어떻게 오르나요? — 랭크는 내려가지 않아요</h4>
+      <p class="sm">지금 랭크의 의뢰를 <b>F→E 3건 · E→D 5건 · D→C 8건 · C→B 10건</b>(C→B는 우두머리 토벌 한 번 더) 끝내면 승급 심사를 신청해요. 심사는 한 단계 위 게이트를 감독관과 함께 통과하는 것이에요. 4월 둘째 주 재심사에서는 실적이 조금 모자라도 한 단계까지 오를 수 있어요. B→A부터는 지부장 추천, S 이상은 지부장 회의가 정해요.</p>
+     </div>
+    </article>
+
+    <article class="whp" data-k="cv" role="tabpanel" style="--pc:#9aa6cf" hidden>
+     <div class="hd">
+      <div class="tg">EVERYONE ELSE</div>
+      <h3>미각성 시민 — 가장 많은 보통 사람</h3>
+      <p class="one">각성하지 않은 보통 사람이에요. 싸움에는 거의 끼지 못하지만, 이야기는 그대로 이어져요.</p>
+     </div>
+     <div>
+      <ul class="facts">
+       <li>서울에서는 싸움을 <b>방송으로 보고 후원</b>해요. 지방에서는 헌터에게 밥을 팔고, 장비를 고쳐 주고, 대피를 도와요.</li>
+       <li>각성자와 친구가 되고, 함께 다니고, 톡을 주고받는 건 똑같아요.</li>
+       <li>전투 화면에서는 힘이 아주 약해서, 각성한 동료가 앞에 서요.</li>
+       <li><button type="button" class="lk" data-go="st">스틱스</button>도 능력이 없는 보통 사람이라 시민과 같아요.</li>
+      </ul>
+     </div>
+     <div>
+      <h4>깨어날 수도 있어요</h4>
+      <p class="sm">각성은 몸이 다 자란 <b>만 20세 이후</b>에만 일어나요. 그래서 스무 살이 되면 누구나 각성 검사를 받아요. 게이트 근처에 오래 산 사람일수록 헌터로 깨어나기 쉽고, 드물게 한참 뒤에 깨어나는 늦깎이도 있어요.</p>
+      <p class="sm" style="margin-top:8px">시민으로 시작해도 이야기 속에서 당신이 깨어날 수 있어요. 지방이면 헌터로, 서울이면 마법소녀나 빌런으로요.</p>
+     </div>
+    </article>
+
+    <article class="whp" data-k="ac" role="tabpanel" style="--pc:#8fd3ff" hidden>
+     <div class="hd">
+      <div class="tg">BUSAN · 800M ABOVE</div>
+      <h3>카르멘 아카데미 — 하늘 섬의 헌터 학교</h3>
+      <p class="one">부산 하늘 800m에 뜬 섬에 있는, 전국에 하나뿐인 국립 헌터 양성 기관이에요. 2035년에 개교 20주년을 맞았어요.</p>
+     </div>
+     <div>
+      <ul class="facts">
+       <li><b>만 20세 이상</b>만 들어가 <b>3년</b>을 배워요. 생도는 모두 성인이고, 학년은 견장의 금줄 수로 나뉘어요.</li>
+       <li>섬은 2006년 영도의 첫 게이트에서 나온 큰 마석 <b>「심장석」</b>의 힘으로 떠 있어요.</li>
+       <li>땅과는 부산역 옆 승강장의 <b>승강기</b>로 오가요(06시~24시, 방문객 왕복 1만 원). 바람이 센 날엔 일찍 끊겨요.</li>
+       <li>1인 1실 기숙사 <b>별빛관 · 해오름관</b>에 살아요. 통금이 없고 오후에는 섬 밖 외출이 자유예요.</li>
+       <li>동아리는 다섯 — 보도부 · 대련 연구회 · 장비 공방회 · 게이트 연구회 · 온기 봉사단.</li>
+       <li>학장은 은퇴한 SSS랭크 <b>함세화</b>. 교관 석건우(전투) · 천세람(게이트 실습) · 송유하(검술)가 가르쳐요.</li>
+       <li>졸업하면 전국의 지부와 길드로 흩어져요. 지금 각 지역의 중견 헌터 가운데 카르멘 출신이 많아요.</li>
+      </ul>
+      <p class="sm dim">열두 개의 첫 장면 가운데 「카르멘」을 고르면, 2035년 3월 2일 입교식에 선 신입 생도로 시작해요.</p>
+     </div>
+     <div>
+      <h4>한 주는 이렇게 흘러가요</h4>
+      <div class="wk" aria-label="카르멘의 한 주">
+       <div><b>월</b><span>수업</span></div><div><b>화</b><span>수업</span></div><div class="hot"><b>수</b><span>게이트 실습<small>격주</small></span></div><div><b>목</b><span>수업</span></div><div class="hot"><b>금</b><span>석차전<small>14시</small></span></div><div class="off"><b>토</b><span>쉼</span></div><div class="off"><b>일</b><span>쉼</span></div>
+      </div>
+      <p class="sm">수업은 오전 10시부터 오후 1시까지 검술과 마법을 배워요. <b>게이트 실습</b>은 교관이 고른 낮은 게이트에 실제로 들어갔다가 저녁 전에 돌아오는 날이고, 실습이 없는 주 수요일 밤에는 동아리가 모여요. <b>석차전</b>은 금요일마다 결투장에서 관중 앞에 치르는 공식 대련으로, 생도의 순위가 여기서 정해져요.</p>
+      <h4>2035학년도의 큰 날</h4>
+      <ul class="cal">
+       <li><b>3/2</b>입교식 · 첫 랭크 측정</li><li><b>3/16</b>마석추락기념일 · 심장석 공개</li><li><b>4/23~27</b>길드 체험 주간</li><li><b>5/18~19</b>20주년 축제</li>
+       <li><b>7/23~27</b>해안 합숙 · 영도 원정</li><li><b>8/27</b>2학기 개강</li><li><b>12/24</b>크리스마스 무도회</li><li><b>2월</b>졸업식</li>
+      </ul>
+     </div>
+    </article>
+
+    <article class="whp" data-k="st" role="tabpanel" style="--pc:#d9d2f0" hidden>
+     <div class="hd">
+      <div class="tg">2030 · THE SECOND STAR</div>
+      <h3>레테와 스틱스 — 두 번째 별이 남긴 손등의 자국</h3>
+      <p class="one">2030년 10월 3일 밤, 서울 강서구에 두 번째 거대마석 <b>레테</b>가 떨어졌어요. 그 빛에 깨어났다가 힘을 내려놓은 사람들이 지금의 <b>스틱스</b>예요.</p>
+     </div>
+     <div>
+      <h4>레테 — 망각의 강</h4>
+      <p class="sm">되살림을 뜻하는 스테이시와 짝을 이루는 이름이에요. 스테이시와 달리 탁한 마력만 쏟아 내는 「깨진 별」이었고, 지금은 부서져 사라졌어요. 떨어진 자리는 공항 옆 작은 공원과 진줏빛 표지석으로 남았어요.</p>
+      <h4>레테 각성자 — 세 번째 각성자</h4>
+      <ul class="facts">
+       <li>깨어난 순간 손등에 진줏빛 <b>눈물자국</b>이 하나 생겼어요.</li>
+       <li>기억과 망각에 닿은 능력이 하나씩 생겼어요 — 사람들이 나를 잠깐 잊게 하거나, 물건의 마지막 기억을 보거나, 손에 든 것을 몇 초 전으로 되감는 식이에요.</li>
+       <li>자국은 팔 · 어깨 · 목으로 번졌고, 번질수록 힘이 세졌어요. 온몸을 덮으면 <b>데빌</b>이 됐어요.</li>
+       <li>이미 마법소녀 · 빌런 · 헌터인 사람은 레테에 감응하지 않았어요.</li>
+      </ul>
+      <h4>두 갈래 길</h4>
+      <div class="duo">
+       <div><b>정화</b><span>자국이 걷히고 능력이 사라져요. <em>기억은 남고</em>, 손등의 첫 자국 하나가 평생 남아요. 큰 마석과 시간, 돈이 들어요.</span></div>
+       <div><b>처치</b><span>빠르고 싸지만, 능력과 함께 <em>레테 이후의 기억을 잃어요.</em> 자국도 모두 사라져요.</span></div>
+      </div>
+      <p class="sm dim">세상은 정화를 골랐어요. 2031년 봄에 마지막 한 사람까지 정화를 마쳐서, 2035년에는 레테 각성자가 없고 새로 깨어나는 사람도 없어요.</p>
+     </div>
+     <div>
+      <h4>스틱스 — 강을 건너고도 잊지 않은 사람</h4>
+      <p class="sm">정화를 받아 손등에 자국 하나만 남은 사람들이에요. 스틱스는 신들이 맹세를 걸던 강의 이름으로, 망각의 강을 건너고도 잊지 않았다는 뜻이에요.</p>
+      <ul class="facts" style="margin-top:10px">
+       <li>각성자가 아니에요. 능력 없는 <b>보통 사람</b>으로 살아요.</li>
+       <li>손등의 자국으로 서로를 알아봐요.</li>
+       <li>레테가 떨어진 <b>서울 강서구</b>와, 그해 가을 도시가 봉쇄됐던 <b>대전</b>에 특히 많아요.</li>
+       <li>처음엔 꺼리는 눈길이 있었지만 지금은 대부분 무덤덤해요. 강서와 대전에서는 「그해를 같이 지나온 이웃」이에요. 면접 자리에서 손등을 힐끗 보는 사람은 아직 있어요.</li>
+      </ul>
+      <h4>2035년에 만나는 스틱스</h4>
+      <ul class="facts">
+       <li><b>손등회</b> — 2031년 강서구에서 시작한 스틱스 이웃 모임이에요. 대전 모임은 떡집 2층에서 열려요.</li>
+       <li><b>스틱스의 밤</b> — 해마다 10월 3일, 강서구 레테 자리 공원에 모여요.</li>
+       <li><b>대전 봉쇄일</b> — 10월 6일, 헌터 연합 본부 한가운데 남겨 둔 한빛탑에서 기념식이 열려요.</li>
+      </ul>
+     </div>
     </article>
    </div>
    <div class="cmp rv">
@@ -751,6 +929,15 @@ var RK=[['F',16],['E',24],['D',32],['C',40],['B',48],['A',56],['S',64],['SS',72]
 $('#scale').innerHTML='<div class="tr"></div>'+RK.map(function(x,i){ return '<span class="hk'+(i%2?' alt':'')+'" style="left:'+x[1]+'%">'+x[0]+'</span>'; }).join('')+
  SG.map(function(x){ return '<span class="sg" style="left:'+x[1]+'%;width:'+(x[2]-x[1])+'%">'+x[0]+'</span>'; }).join('')+
  '<span class="eq" style="left:80%"><span>헌터 SSS ≈ 동조율 80%</span></span>';
+
+/* ───── 처음이라면 — 누구에 대해 볼지 ───── */
+var whT=$('#whtabs').querySelectorAll('button'), whP=document.querySelectorAll('#wh .whp');
+function whShow(k){ whT.forEach(function(b){ var on=b.getAttribute('data-k')===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); if(on) $('#whtabs').scrollLeft=Math.max(0,b.offsetLeft-$('#whtabs').offsetLeft-40); });
+ whP.forEach(function(p){ p.hidden=p.getAttribute('data-k')!==k; }); }
+whT.forEach(function(b){ b.onclick=function(){ whShow(b.getAttribute('data-k')); }; });
+document.querySelectorAll('#wh .lk').forEach(function(b){ b.onclick=function(){ whShow(b.getAttribute('data-go')); var r=$('#wh').getBoundingClientRect(); if(r.top<70) scrollBy({top:r.top-80,behavior:'smooth'}); }; });
+var whQ=/[?&]who=(\w+)/.exec(location.search); // ?who=ac 처럼 열 단추를 주소로 고를 수 있음
+whShow(whQ&&document.querySelector('#wh .whp[data-k="'+whQ[1]+'"]')?whQ[1]:'mg');
 
 /* ───── 폰 사용법 ───── */
 var PX=[
