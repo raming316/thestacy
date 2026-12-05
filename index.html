@@ -59,7 +59,7 @@ button{font:inherit}
 
 /* ───────── 첫 화면 ───────── */
 #hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-#hero .hbg{position:absolute;inset:0;background:url('img/bg/seoul.webp') center 60%/cover no-repeat;transform:scale(1.08);filter:saturate(1.1) brightness(.62);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+#hero .hbg{position:absolute;inset:0;background:url('img/hero.webp?v=1206a') center 26%/cover no-repeat;transform:scale(1.08);filter:saturate(1.05) brightness(.74);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
 body.lit #hero .hbg{transform:scale(1)}
 #hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,20,.2) 0%,rgba(5,8,20,0) 35%,rgba(5,8,20,.75) 78%,var(--bg) 100%)}
 .orb{position:absolute;left:50%;top:24%;width:min(28vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
@@ -389,7 +389,6 @@ body.lit .snd{opacity:1;pointer-events:auto}
 <main id="site">
  <section id="hero">
   <div class="hbg"></div>
-  <div class="orb" aria-hidden="true"><i></i><s></s><s></s><b></b></div>
   <div class="wrap hero-tx">
    <div class="kick">THE STACY · 더 스테이시</div>
    <h1 class="h1">별이 떨어진 지 <span style="white-space:nowrap">45년,</span><br><em>2035</em> 한국</h1>
@@ -659,7 +658,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
    <div class="px rv" id="px">
     <div class="pxtabs" id="pxtabs" role="tablist" aria-label="폰 화면 고르기"></div>
     <div class="pxbody">
-     <div class="pximg"><img id="pximg" src="img/guide/setup.webp?v=1204e" alt="시작 설정 화면" width="720" height="1402"></div>
+     <div class="pximg"><img id="pximg" src="img/guide/setup.webp?v=1206a" alt="시작 설정 화면" width="720" height="1402"></div>
      <div class="pxdesc" id="pxdesc" aria-live="polite"></div>
     </div>
    </div>
@@ -676,6 +675,7 @@ body.lit .snd{opacity:1;pointer-events:auto}
    <h2 class="h2 rv">이 하늘 아래에서, 당신의 이야기를</h2>
    <p class="p rv" style="margin:0 auto">루나톡 위키 모드 작품이에요. 공개되면 여기에 바로가기가 생겨요.</p>
    <div class="rec rv"><b>추천 세팅</b> · 채팅방 ⋮ → 이 방의 위키 → 청크 한도 설정을 <b>인물 7 · 상황 13</b>으로 맞춰 주세요(합 20까지 무료). 지역의 요즘 일과 장소가 더 많이 실려요.</div>
+   <div class="rec rv"><b>그림 미리 보기</b> · 얼굴을 누르면 그 사람의 그림이 모두 나와요(성인 그림 포함). <a href="https://si-ran.com/preview?t=https%3A%2F%2Fitimg.kr%2F8265%2Fthestacy%2F%EC%BA%90%EB%A6%AD%ED%84%B0%2F%EC%83%81%ED%99%A9.webp&amp;c=aurora~blaze~prism~rain~osena~seraphine~clover~marigold~nocturne~carmine~echo~luna~stella~iris~marionette~veil~snare~ravage~caritas~stacy~signal~noise~danbi~mir~dasom~sodam~soyo~chaerin~dohee~aram~eunbi~chorong~yena~dahee~gaon~miso~eulhee~dabin~jian~saebom~chaeryeong~gaeul~garam~soyeon~eunbit~hagyeong~nari~jeongran~daon~chaeyun~darae~sujin~eunchae~bomi~narae~doyeon~seyoung~rasol~hayul~solbi~eungyeol~saeon~sehwa~seram~yeoreum~yuha~boyeon~byeol~okran~juyeon~areum~hyewon~seon~heoyun~hanui~eunsol~rua~yerin~raon~jihu~hayeon~soyun~yewon~haneul~mihyang~yunseul~sion~nayeon~eunha~mirae~bada&amp;l=X&amp;s=0..33~40..51~101..111~114..133" target="_blank" rel="noopener" style="color:var(--star);font-weight:700">여성 91명</a> · <a href="https://si-ran.com/preview?t=https%3A%2F%2Fitimg.kr%2F8265%2Fthestacy%2F%EC%BA%90%EB%A6%AD%ED%84%B0%2F%EC%83%81%ED%99%A9.webp&amp;c=minhyuk~taeo~overlord~chain~taegeon~mirror~crow~pierrot~titan~blast~chanyoung~mugyeol~junseok~dogyeom~dongju~sangman~hangyeol~hyunwoo~duseong~seokhun~dohun~muhyeon~woojin~gyeom~junho~sangchul~taeheon~kangho~taebok~seojun~taesik~sagong~jaeman~boknam~gio~gibeom~cheolsan~yunho~jinwoo~gunwoo~taeha~byungchul~gisu~jungmin~harang~siwoo~taeyun~jaeha~junyoung~seonghun~taesu~jihwan~haeon~sihun~juhyeok~bongsu~gyeongtae&amp;l=X&amp;s=0..18~33~51" target="_blank" rel="noopener" style="color:var(--star);font-weight:700">남성 57명</a></div>
    <div class="cta" style="justify-content:center;opacity:1;transform:none"><a class="btn pri" href="#" id="lunaLink">루나톡에서 시작하기 (공개 예정)</a></div>
   </div>
  </section>
@@ -955,20 +955,20 @@ var pxImg=$('#pximg');
 pxImg.addEventListener('load',function(){ pxImg.classList.toggle('long',pxImg.naturalHeight/pxImg.naturalWidth>2.3); pxImg.classList.remove('fade'); });
 function pxShow(i){ var t=PX[i];
  $('#pxtabs').querySelectorAll('button').forEach(function(b,j){ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false'); });
- var src='img/guide/'+t.k+'.webp?v=1204e'; if(pxImg.getAttribute('src')!==src){ pxImg.classList.add('fade'); pxImg.setAttribute('src',src); } pxImg.alt=t.t+' 화면';
+ var src='img/guide/'+t.k+'.webp?v=1206a'; if(pxImg.getAttribute('src')!==src){ pxImg.classList.add('fade'); pxImg.setAttribute('src',src); } pxImg.alt=t.t+' 화면';
  $('#pxdesc').innerHTML='<div class="pxk">'+esc(t.t)+'</div><h4>'+esc(t.h)+'</h4><ul class="facts">'+t.d.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
   (t.m?'<div class="pxm"><span>누르면 이렇게 보내요</span><code>'+esc(t.m)+'</code></div>':'');
 }
 $('#pxtabs').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ pxShow(+b.getAttribute('data-i')); }; });
 pxShow(0);
-setTimeout(function(){ PX.forEach(function(t){ var im=new Image(); im.src='img/guide/'+t.k+'.webp?v=1204e'; }); },3000);
+setTimeout(function(){ PX.forEach(function(t){ var im=new Image(); im.src='img/guide/'+t.k+'.webp?v=1206a'; }); },3000);
 
 /* ───── 전투 단계 ───── */
 var BX=[['b_start','싸울지 정해요','「싸운다 · 도망친다 · 자동 전투」. 자동 전투는 끝까지 알아서 싸워요. 우두머리가 있으면 도망치기 어려워요.'],
  ['b_actor','한 사람씩 행동을 골라요','동료마다 「공격 · 스킬 · 방어 · 아이템」. 파티는 함께 다니는 사람 가운데 나를 넣어 넷까지예요.'],
  ['b_skill','내가 정한 기술로','「스킬」은 폰 홈에서 정한 내 기술이에요. MP를 쓰고, 필살기는 TP가 100이 되면 열려요.'],
  ['b_win','결과를 보고하고 이야기로','쓰러뜨린 적 · 얻은 마석 · 남은 HP가 나와요. 「▶ 결과를 보고하고 이야기를 잇는다」. 모두 쓰러져도 죽지 않고 물러나요.']];
-$('#bx').innerHTML=BX.map(function(b,i){ return '<figure class="rv" style="transition-delay:'+(i*70)+'ms"><img src="img/guide/'+b[0]+'.webp?v=1204e" alt="'+esc(b[1])+' — 전투 화면" loading="lazy" width="720" height="876"><figcaption><b><em>'+(i+1)+'</em>'+esc(b[1])+'</b><p>'+esc(b[2])+'</p></figcaption></figure>'; }).join('');
+$('#bx').innerHTML=BX.map(function(b,i){ return '<figure class="rv" style="transition-delay:'+(i*70)+'ms"><img src="img/guide/'+b[0]+'.webp?v=1206a" alt="'+esc(b[1])+' — 전투 화면" loading="lazy" width="720" height="876"><figcaption><b><em>'+(i+1)+'</em>'+esc(b[1])+'</b><p>'+esc(b[2])+'</p></figcaption></figure>'; }).join('');
 document.querySelectorAll('#bx .rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
